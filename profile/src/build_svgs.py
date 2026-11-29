@@ -6,7 +6,7 @@ polygon connects them, a pen traces the real outline, the letter is engraved wit
 lines, and the hatching thickens until it merges into solid ink. After a hold the ink splits back
 into hatching, the hatch lines slide away and the outline lets go.
 
-Writes profile/hero-{dark,light}.svg, the pill buttons profile/{hire-*,portfolio,kofi}-{dark,light}.svg, profile/icons/*.svg and profile/icons/social-*.svg.
+Writes profile/hero-{dark,light}.svg, the pill buttons profile/{hire-*,portfolio,kofi}-{dark,light}.svg, profile/icons/*.svg and profile/social/*.svg.
 Needs fonttools, network access and Bricolage Grotesque:
   curl -L -o Bricolage.ttf "https://github.com/google/fonts/raw/main/ofl/bricolagegrotesque/BricolageGrotesque%5Bopsz,wdth,wght%5D.ttf"
   python build_svgs.py Bricolage.ttf
@@ -452,7 +452,7 @@ def social_icons():
             ink = (f"\n    .ink {{ stop-color: {THEMES['light']['fg']}; }}"
                    f"\n    @media (prefers-color-scheme: dark) {{ .ink {{ stop-color: {THEMES['dark']['fg']}; }} }}")
         pct = lambda t: f"{100 * t / SOCIAL_LOOP:.1f}%"
-        Path(OUT, "icons", f"social-{slug}.svg").write_text(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="{title}">
+        Path(OUT, "social", f"{slug}.svg").write_text(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="{title}">
   <title>{title}</title>
   <style>
     .wipe {{ animation: wipe {SOCIAL_LOOP}s infinite both; animation-delay: {i * SOCIAL_STAGGER:.2f}s; }}
