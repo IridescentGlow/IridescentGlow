@@ -19,7 +19,12 @@
 <p align="center">
   Learning offensive security, working through VulnHub boxes<br/>
   Building a small home lab<br/>
-  Building a premium developer portfolio with Next.js and Tailwind
+  Taking part-time freelance work: GSAP scroll sections, three.js product heroes, animated one-page sites
+</p>
+
+<p align="center">
+  <a href="https://dagim-motion-lab.vercel.app"><b>Motion lab</b></a> (five working demos)<br/>
+  Hire me on <a href="https://www.fiverr.com/sellers/solaris_x">Fiverr</a>, <a href="https://www.upwork.com/freelancers/~01acc3af874801062a">Upwork</a> or <a href="https://contra.com/dagim_demissie_oygpyjmo">Contra</a>
 </p>
 
 <br/>
@@ -66,6 +71,13 @@
 <p align="center"><b>Featured</b></p>
 
 <p align="center">
+  <a href="https://github.com/IridescentGlow/motion-lab">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/pin-motion-lab-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./profile/pin-motion-lab-light.svg">
+    <img src="./profile/pin-motion-lab-light.svg" alt="motion-lab">
+  </picture>
+  </a>
   <a href="https://github.com/IridescentGlow/hyprland-dotfiles">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./profile/pin-hyprland-dotfiles-dark.svg">
