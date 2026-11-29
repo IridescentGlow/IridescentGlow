@@ -19,12 +19,37 @@
 <p align="center">
   Learning offensive security, working through VulnHub boxes<br/>
   Building a small home lab<br/>
-  Taking part-time freelance work: GSAP scroll sections, three.js product heroes, animated one-page sites
+  Taking part-time freelance work
+</p>
+
+<br/>
+
+<p align="center"><b>Hire me</b></p>
+
+<p align="center">
+  GSAP scroll sections, three.js product heroes and animated one-page sites.<br/>
+  Five working demos are in the motion lab.
 </p>
 
 <p align="center">
-  <a href="https://dagim-motion-lab.vercel.app"><b>Motion lab</b></a> (five working demos)<br/>
-  Hire me on <a href="https://www.fiverr.com/sellers/solaris_x">Fiverr</a>, <a href="https://www.upwork.com/freelancers/~01acc3af874801062a">Upwork</a> or <a href="https://contra.com/dagim_demissie_oygpyjmo">Contra</a>
+  <a href="https://dagim-motion-lab.vercel.app"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/hire-motion-lab-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./profile/hire-motion-lab-light.svg">
+    <img src="./profile/hire-motion-lab-light.svg" height="56" alt="See the motion lab">
+  </picture></a>
+</p>
+
+<p align="center">
+  <a href="https://www.fiverr.com/sellers/solaris_x"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/hire-fiverr-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./profile/hire-fiverr-light.svg">
+    <img src="./profile/hire-fiverr-light.svg" height="56" alt="Hire me on Fiverr">
+  </picture></a> &ensp;
+  <a href="https://www.upwork.com/freelancers/~01acc3af874801062a"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/hire-upwork-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./profile/hire-upwork-light.svg">
+    <img src="./profile/hire-upwork-light.svg" height="56" alt="Hire me on Upwork">
+  </picture></a>
 </p>
 
 <br/>

@@ -1,4 +1,4 @@
-"""Builds the README hero, the gray tool icons, the animated social icons and the Ko-fi button.
+"""Builds the README hero, the gray tool icons, the animated social icons, the Ko-fi button and the hire-me buttons.
 
 The hero builds the name the way a type designer would, then lets it go again, on a loop:
 guides draw in, each glyph's on/off-curve points are plotted along the contour, the control
@@ -6,7 +6,7 @@ polygon connects them, a pen traces the real outline, the letter is engraved wit
 lines, and the hatching thickens until it merges into solid ink. After a hold the ink splits back
 into hatching, the hatch lines slide away and the outline lets go.
 
-Writes profile/hero-{dark,light}.svg, profile/kofi-{dark,light}.svg, profile/icons/*.svg and profile/icons/social-*.svg.
+Writes profile/hero-{dark,light}.svg, profile/kofi-{dark,light}.svg, profile/hire-*-{dark,light}.svg, profile/icons/*.svg and profile/icons/social-*.svg.
 Needs fonttools, network access and Bricolage Grotesque:
   curl -L -o Bricolage.ttf "https://github.com/google/fonts/raw/main/ofl/bricolagegrotesque/BricolageGrotesque%5Bopsz,wdth,wght%5D.ttf"
   python build_svgs.py Bricolage.ttf
@@ -262,12 +262,84 @@ def kofi_button(theme, font):
 """
 
 
+# The "Hire me" row: the same pill as the Ko-fi button, at a size people notice. The motion lab
+# pill is filled so it reads first; the platform pills are outlined and their marks get the same
+# brand-colour wipe as the social row, so the whole README keeps one motion language.
+PAGE_BG = {"dark": "#0D1117", "light": "#FFFFFF"}
+HIRE = {
+    # slug: (label, filled, brand colours). Fiverr's mark is its wordmark, so it stands in for the word.
+    "motion-lab": ("See the motion lab", True, None),
+    "fiverr": ("Hire me on", False, ["#1DBF73", "#19A463"]),
+    "upwork": ("Hire me on Upwork", False, ["#6FDA44", "#14A800"]),
+}
+# A play button for the motion lab (it opens demos to watch), drawn on the same 24-unit grid as the icons.
+PLAY = "M12 1.5a10.5 10.5 0 1 0 0 21a10.5 10.5 0 1 0 0-21zm0 1.8a8.7 8.7 0 1 1 0 17.4a8.7 8.7 0 1 1 0-17.4zM9.6 7.4v9.2l7.2-4.6z"
+WORDMARK = {"fiverr"}
+
+
+def hire_button(theme, font, slug, index):
+    c = THEMES[theme]
+    label, filled, colors = HIRE[slug]
+    mark = PLAY if slug == "motion-lab" else re.search(r' d="([^"]+)"', Path(OUT, "icons", f"{slug}.svg").read_text()).group(1)
+    size, icon, gap, pad_x, h = 19, 22, 12, 28, 56
+    _, text_w = text_path(font, label, size, 0, 0)
+    if slug in WORDMARK:  # text first, then the wordmark at roughly the text's x-height
+        icon, gap = 58, 9
+        w = round(pad_x * 2 + text_w + gap + icon)
+        d, _ = text_path(font, label, size, pad_x, h / 2 + size * .36)
+        place = f'translate({pad_x + text_w + gap:.1f} {h / 2 - 12 * icon / 24 + 2:.1f}) scale({icon / 24:.3f})'
+    else:
+        w = round(pad_x * 2 + icon + gap + text_w)
+        d, _ = text_path(font, label, size, pad_x + icon + gap, h / 2 + size * .36)
+        place = f'translate({pad_x} {(h - icon) / 2}) scale({icon / 24})'
+    title = f"{label} Fiverr" if slug in WORDMARK else label
+    ink = PAGE_BG[theme] if filled else c["fg"]
+    box = (f'<rect width="{w}" height="{h}" rx="{h / 2}" fill="{c["fg"]}"/>' if filled else
+           f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="{(h - 1) / 2}" fill="none" stroke="{c["border"]}"/>')
+    if filled:
+        glyph = f'<path transform="{place}" d="{mark}" fill="{ink}" fill-rule="evenodd"/>'
+        extra = ""
+    else:
+        stops = "".join(f'<stop offset="{j / (len(colors) - 1):.2f}" stop-color="{col}"/>' for j, col in enumerate(colors))
+        pct = lambda t: f"{100 * t / SOCIAL_LOOP:.1f}%"
+        extra = f"""
+  <style>
+    .wipe {{ animation: wipe {SOCIAL_LOOP}s infinite both; animation-delay: {index * SOCIAL_STAGGER + .6:.2f}s; }}
+    @keyframes wipe {{
+      0%, {pct(1.6)} {{ transform: translateX(0); animation-timing-function: cubic-bezier(.3,0,.2,1); }}
+      {pct(1.9)}, {pct(2.5)} {{ transform: translateX(32px); animation-timing-function: cubic-bezier(.6,0,.8,1); }}
+      {pct(2.8)}, 100% {{ transform: translateX(64px); }}
+    }}
+    @media (prefers-reduced-motion: reduce) {{ .wipe {{ animation: none; }} }}
+  </style>
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">{stops}</linearGradient>
+    <linearGradient id="edge">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".2" stop-color="#fff"/>
+      <stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="reveal" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28">
+      <rect class="wipe" x="-40" y="-4" width="40" height="32" fill="url(#edge)"/>
+    </mask>
+  </defs>"""
+        glyph = (f'<g transform="{place}"><path fill="{ink}" d="{mark}"/>'
+                 f'<path fill="url(#brand)" mask="url(#reveal)" d="{mark}"/></g>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{title}">
+  <title>{title}</title>{extra}
+  {box}
+  {glyph}
+  <path d="{d}" fill="{ink}"/>
+</svg>
+"""
+
+
 # simple-icons 9 is the last release with the Adobe, Ableton and LinkedIn marks; Hyprland arrived later.
 ICONS = {
     "react": 9, "nextdotjs": 9, "javascript": 9, "tailwindcss": 9, "css3": 9, "vite": 9,
     "python": 9, "cplusplus": 9, "openjdk": 9, "git": 9, "linux": 9, "archlinux": 9, "hyprland": 13,
     "figma": 9, "adobephotoshop": 9, "adobeaftereffects": 9, "adobepremierepro": 9, "abletonlive": 9,
     "linkedin": 9, "telegram": 9, "instagram": 9, "gmail": 9, "discord": 9, "kofi": 9,
+    "fiverr": 9, "upwork": 9,
 }
 ICON_GRAY = "#8B949E"  # GitHub's muted gray; readable on both the light and dark page
 
@@ -344,3 +416,5 @@ if __name__ == "__main__":
     for theme in THEMES:
         Path(OUT, f"hero-{theme}.svg").write_text(hero(theme, *parts))
         Path(OUT, f"kofi-{theme}.svg").write_text(kofi_button(theme, font))
+        for i, slug in enumerate(HIRE):
+            Path(OUT, f"hire-{slug}-{theme}.svg").write_text(hire_button(theme, font, slug, i))
