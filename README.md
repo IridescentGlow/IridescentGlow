@@ -96,27 +96,21 @@
 <p align="center"><b>Featured</b></p>
 
 <p align="center">
-  <a href="https://github.com/IridescentGlow/motion-lab">
-  <picture>
+  <a href="https://github.com/IridescentGlow/motion-lab"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./profile/pin-motion-lab-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./profile/pin-motion-lab-light.svg">
     <img src="./profile/pin-motion-lab-light.svg" alt="motion-lab">
-  </picture>
-  </a>
-  <a href="https://github.com/IridescentGlow/hyprland-dotfiles">
-  <picture>
+  </picture></a>
+  <a href="https://github.com/IridescentGlow/hyprland-dotfiles"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./profile/pin-hyprland-dotfiles-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./profile/pin-hyprland-dotfiles-light.svg">
     <img src="./profile/pin-hyprland-dotfiles-light.svg" alt="hyprland-dotfiles">
-  </picture>
-  </a>
-  <a href="https://github.com/ellay21/Medihelp-Frontend">
-  <picture>
+  </picture></a>
+  <a href="https://github.com/ellay21/Medihelp-Frontend"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./profile/pin-medihelp-frontend-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./profile/pin-medihelp-frontend-light.svg">
     <img src="./profile/pin-medihelp-frontend-light.svg" alt="Medihelp-Frontend">
-  </picture>
-  </a>
+  </picture></a>
 </p>
 
 <br/>
