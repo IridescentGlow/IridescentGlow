@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Beacons">
+  <title>Beacons</title>
+  <style>
+    .wipe { animation: wipe 4.0s infinite both; animation-delay: 0.60s; }
+    @keyframes wipe {
+      0%, 40.0% { transform: translateX(0); animation-timing-function: cubic-bezier(.3,0,.2,1); }
+      47.5%, 62.5% { transform: translateX(32px); animation-timing-function: cubic-bezier(.6,0,.8,1); }
+      70.0%, 100% { transform: translateX(64px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .wipe { animation: none; } }
+    .ink { stop-color: #1F2328; }
+    @media (prefers-color-scheme: dark) { .ink { stop-color: #E6EDF3; } }
+  </style>
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop class="ink"/></linearGradient>
+    <linearGradient id="edge">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".2" stop-color="#fff"/>
+      <stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="reveal" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28">
+      <rect class="wipe" x="-40" y="-4" width="40" height="32" fill="url(#edge)"/>
+    </mask>
+  </defs>
+  <path fill="#8B949E" fill-rule="evenodd" d="M0 12a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM6.62 8.51a3.39 3.39 0 1 0 6.78 0a3.39 3.39 0 1 0 -6.78 0zM14.32 8.04a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0zM12.11 14.16a3.56 3.56 0 1 0 7.12 0a3.56 3.56 0 1 0 -7.12 0zM4.72 13.01a1.76 1.76 0 1 0 3.52 0a1.76 1.76 0 1 0 -3.52 0zM7.55 16.75a2.12 2.12 0 1 0 4.24 0a2.12 2.12 0 1 0 -4.24 0z"/>
+  <path fill="url(#brand)" fill-rule="evenodd" mask="url(#reveal)" d="M0 12a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM6.62 8.51a3.39 3.39 0 1 0 6.78 0a3.39 3.39 0 1 0 -6.78 0zM14.32 8.04a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0zM12.11 14.16a3.56 3.56 0 1 0 7.12 0a3.56 3.56 0 1 0 -7.12 0zM4.72 13.01a1.76 1.76 0 1 0 3.52 0a1.76 1.76 0 1 0 -3.52 0zM7.55 16.75a2.12 2.12 0 1 0 4.24 0a2.12 2.12 0 1 0 -4.24 0z"/>
+</svg>

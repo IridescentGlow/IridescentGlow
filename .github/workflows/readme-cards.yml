@@ -22,7 +22,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: pin
-          options: username=${{ github.repository_owner }}&repo=motion-lab&bg_color=00000000&title_color=E6EDF3&text_color=7D8590&icon_color=7D8590&border_color=30363D&border_radius=6
+          options: username=${{ github.repository_owner }}&repo=motion-lab&bg_color=00000000&title_color=E6EDF3&text_color=7D8590&icon_color=7D8590&border_color=30363D&border_radius=6&description_lines_count=3
           path: profile/pin-motion-lab-dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
@@ -31,7 +31,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: pin
-          options: username=${{ github.repository_owner }}&repo=motion-lab&bg_color=00000000&title_color=1F2328&text_color=59636E&icon_color=59636E&border_color=D0D7DE&border_radius=6
+          options: username=${{ github.repository_owner }}&repo=motion-lab&bg_color=00000000&title_color=1F2328&text_color=59636E&icon_color=59636E&border_color=D0D7DE&border_radius=6&description_lines_count=3
           path: profile/pin-motion-lab-light.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
@@ -40,7 +40,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: pin
-          options: username=${{ github.repository_owner }}&repo=hyprland-dotfiles&bg_color=00000000&title_color=E6EDF3&text_color=7D8590&icon_color=7D8590&border_color=30363D&border_radius=6
+          options: username=${{ github.repository_owner }}&repo=hyprland-dotfiles&bg_color=00000000&title_color=E6EDF3&text_color=7D8590&icon_color=7D8590&border_color=30363D&border_radius=6&description_lines_count=3
           path: profile/pin-hyprland-dotfiles-dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
@@ -49,7 +49,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: pin
-          options: username=${{ github.repository_owner }}&repo=hyprland-dotfiles&bg_color=00000000&title_color=1F2328&text_color=59636E&icon_color=59636E&border_color=D0D7DE&border_radius=6
+          options: username=${{ github.repository_owner }}&repo=hyprland-dotfiles&bg_color=00000000&title_color=1F2328&text_color=59636E&icon_color=59636E&border_color=D0D7DE&border_radius=6&description_lines_count=3
           path: profile/pin-hyprland-dotfiles-light.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
@@ -58,7 +58,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: pin
-          options: username=ellay21&repo=Medihelp-Frontend&bg_color=00000000&title_color=E6EDF3&text_color=7D8590&icon_color=7D8590&border_color=30363D&border_radius=6
+          options: username=ellay21&repo=Medihelp-Frontend&bg_color=00000000&title_color=E6EDF3&text_color=7D8590&icon_color=7D8590&border_color=30363D&border_radius=6&description_lines_count=3
           path: profile/pin-medihelp-frontend-dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
@@ -67,7 +67,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: pin
-          options: username=ellay21&repo=Medihelp-Frontend&bg_color=00000000&title_color=1F2328&text_color=59636E&icon_color=59636E&border_color=D0D7DE&border_radius=6
+          options: username=ellay21&repo=Medihelp-Frontend&bg_color=00000000&title_color=1F2328&text_color=59636E&icon_color=59636E&border_color=D0D7DE&border_radius=6&description_lines_count=3
           path: profile/pin-medihelp-frontend-light.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true

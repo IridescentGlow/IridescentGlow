@@ -9,7 +9,7 @@
 <p align="center">Software developer and electrical engineering student. I've been editing videos for 7+ years.</p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/edible-dank-84932233b/"><img src="./profile/icons/social-linkedin.svg" width="36" height="36" alt="LinkedIn" title="LinkedIn" /></a> &emsp;&ensp; <a href="https://t.me/Lumianara"><img src="./profile/icons/social-telegram.svg" width="36" height="36" alt="Telegram" title="Telegram" /></a> &emsp;&ensp; <a href="https://www.instagram.com/phazotron_"><img src="./profile/icons/social-instagram.svg" width="36" height="36" alt="Instagram" title="Instagram" /></a> &emsp;&ensp; <a href="mailto:contactphazotron@gmail.com"><img src="./profile/icons/social-gmail.svg" width="36" height="36" alt="Email" title="Email" /></a> &emsp;&ensp; <a href="https://discord.com/users/1529829388353409064"><img src="./profile/icons/social-discord.svg" width="36" height="36" alt="Discord" title="Discord" /></a> &emsp;&ensp; <a href="https://ko-fi.com/edibledank"><img src="./profile/icons/social-kofi.svg" width="36" height="36" alt="Ko-fi" title="Ko-fi" /></a>
+  <a href="https://www.linkedin.com/in/edible-dank-84932233b/"><img src="./profile/icons/social-linkedin.svg" width="36" height="36" alt="LinkedIn" title="LinkedIn" /></a> &emsp;&ensp; <a href="https://contra.com/dagim_demissie_oygpyjmo"><img src="./profile/icons/social-contra.svg" width="36" height="36" alt="Contra" title="Contra" /></a> &emsp;&ensp; <a href="https://www.instagram.com/phazotron_"><img src="./profile/icons/social-instagram.svg" width="36" height="36" alt="Instagram" title="Instagram" /></a> &emsp;&ensp; <a href="mailto:contactphazotron@gmail.com"><img src="./profile/icons/social-gmail.svg" width="36" height="36" alt="Email" title="Email" /></a> &emsp;&ensp; <a href="https://discord.com/users/1529829388353409064"><img src="./profile/icons/social-discord.svg" width="36" height="36" alt="Discord" title="Discord" /></a> &emsp;&ensp; <a href="https://beacons.ai/phazotron"><img src="./profile/icons/social-beacons.svg" width="36" height="36" alt="Beacons" title="Beacons" /></a>
 </p>
 
 <br/>
@@ -122,11 +122,14 @@
 <br/>
 
 <p align="center">
-  <a href="https://ko-fi.com/edibledank">
-  <picture>
+  <a href="https://s0larisx.vercel.app"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/portfolio-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./profile/portfolio-light.svg">
+    <img src="./profile/portfolio-light.svg" height="56" alt="See my portfolio">
+  </picture></a> &ensp;
+  <a href="https://ko-fi.com/edibledank"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./profile/kofi-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./profile/kofi-light.svg">
-    <img src="./profile/kofi-light.svg" height="52" alt="Buy me a coffee on Ko-fi">
-  </picture>
-  </a>
+    <img src="./profile/kofi-light.svg" height="56" alt="Buy me a coffee on Ko-fi">
+  </picture></a>
 </p>
